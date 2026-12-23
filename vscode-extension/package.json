@@ -1,0 +1,68 @@
+{
+  "name": "modelviewer3d",
+  "displayName": "ModelViewer 3D — 3D model preview",
+  "description": "Preview glb/gltf/obj/stl/ply/fbx/dae 3D models with orbit/zoom/pan and a reference grid. Powered by a shared viewer-core (three.js).",
+  "version": "1.0.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "modelviewer3d.preview",
+        "displayName": "3D Preview",
+        "selector": [
+          {
+            "filenamePattern": "*.glb"
+          },
+          {
+            "filenamePattern": "*.gltf"
+          },
+          {
+            "filenamePattern": "*.obj"
+          },
+          {
+            "filenamePattern": "*.stl"
+          },
+          {
+            "filenamePattern": "*.ply"
+          },
+          {
+            "filenamePattern": "*.fbx"
+          },
+          {
+            "filenamePattern": "*.dae"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "when": "resourceExtname == .glb || resourceExtname == .gltf || resourceExtname == .obj || resourceExtname == .stl || resourceExtname == .ply || resourceExtname == .fbx || resourceExtname == .dae",
+          "command": "modelviewer3d.open",
+          "group": "navigation"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "modelviewer3d.open",
+        "title": "3D Preview: Open Model"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lzptouch/3D-previewer.git",
+    "directory": "vscode-extension"
+  }
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<title>viewer-core test</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; }
+  #stage { position: fixed; inset: 0; }
+  #results {
+    position: fixed; left: 8px; top: 8px; z-index: 10; color: #0f0;
+    font: 12px/1.4 monospace; background: rgba(0,0,0,.65); padding: 6px 10px;
+    border-radius: 6px; white-space: pre; pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<pre id="results">loading…</pre>
+<!-- 被测对象:viewer-core 的 IIFE 构建产物 -->
+<script src="../packages/viewer-core/dist/viewer.global.js"></script>
+<script>
+  // 测试页只提供装载原语与结果上报;断言在 scripts/run-browser-tests.mjs 中执行。
+  window.__TEST = { ready: false, readyError: null };
+  try {
+    const viewer = new ModelViewer3D.ModelViewer(document.getElementById('stage'));
+    window.__viewer = viewer;
+    window.__loadModel = async (url, filename, extras) => {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('fetch failed: ' + url);
+      const buf = await res.arrayBuffer();
+      return viewer.loadBuffer(buf, filename, extras);
+    };
+    window.__getStatus = () => document.querySelector('.mv3d-status').textContent;
+    window.__helpers = () => ({
+      gridVisible: viewer.grid.visible,
+      axesVisible: viewer.axes.visible,
+      gridSpacing: viewer.gridSpacing,
+      hasModel: !!viewer.model,
+      meshCount: (() => { let n = 0; viewer.scene.traverse(o => { if (o.isMesh) n++; }); return n; })(),
+    });
+    window.__TEST.ready = true;
+  } catch (e) {
+    window.__TEST.readyError = String(e && e.message || e);
+    document.getElementById('results').textContent = 'INIT FAIL: ' + window.__TEST.readyError;
+  }
+</script>
+</body>
+</html>

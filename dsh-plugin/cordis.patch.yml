@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-3d-preview
+      name: '@local/dsh-3d-preview'

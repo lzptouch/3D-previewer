@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "3D 模型预览",
+    "description": "在面板中预览 glb/gltf/obj/stl/ply/fbx/dae 模型,支持旋转、平移、缩放与参考网格标尺。点击输入框下方的「⬡ 3D 预览」按钮打开。",
+    "detail": "docs/DETAIL.md"
+  }
+}

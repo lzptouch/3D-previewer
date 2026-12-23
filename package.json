@@ -1,0 +1,26 @@
+{
+  "name": "modelviewer3d",
+  "version": "1.0.0",
+  "description": "Dual-host 3D model preview plugin: VSCode extension + DeepSeek Harness bundle, sharing one three.js viewer-core.",
+  "main": "index.js",
+  "scripts": {
+    "gen-models": "node scripts/generate-models.js",
+    "build": "node scripts/build.js",
+    "test": "node scripts/run-browser-tests.mjs && node scripts/test-dsh-client.mjs && node scripts/test-vscode-ext.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lzptouch/3D-previewer.git"
+  }
+}

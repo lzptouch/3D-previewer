@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "3D model preview",
+    "description": "Preview glb/gltf/obj/stl/ply/fbx/dae models in a panel with orbit, pan, zoom and a reference grid. Click the button below the composer to open.",
+    "detail": "docs/DETAIL.md"
+  }
+}

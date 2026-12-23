@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- 原创图标:深色圆角底 + 等距立方体 + 参考网格 -->
+  <rect x="4" y="4" width="120" height="120" rx="24" fill="#1b1d21"/>
+  <g stroke="#3c4047" stroke-width="2">
+    <path d="M24 96 L104 96"/>
+    <path d="M32 104 L96 104" opacity=".6"/>
+    <path d="M40 112 L88 112" opacity=".35"/>
+    <path d="M40 88 L24 96" opacity=".6"/>
+    <path d="M88 88 L104 96" opacity=".6"/>
+  </g>
+  <g>
+    <path d="M64 28 L96 44 L96 78 L64 96 L32 78 L32 44 Z" fill="#2b6f77"/>
+    <path d="M64 28 L96 44 L64 62 L32 44 Z" fill="#37b6ad"/>
+    <path d="M64 62 L96 44 L96 78 L64 96 Z" fill="#1f8a84"/>
+    <path d="M64 62 L32 44 L32 78 L64 96 Z" fill="#175e63"/>
+    <path d="M64 28 L96 44 L96 78 L64 96 L32 78 L32 44 Z" fill="none" stroke="#7fd4d4" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+</svg>
